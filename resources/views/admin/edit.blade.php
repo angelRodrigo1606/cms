@@ -13,7 +13,7 @@
 </head>
 <body class="antialiased bg-[#F3F4F6] min-h-screen">
     <!-- Header -->
-    <header class="bg-[#1E3A8A] shadow-lg">
+    <header class="bg-[#1E3A8A] shadow-lg sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
@@ -27,12 +27,30 @@
                     <p class="text-white/60 text-sm">Gestiona el contenido de tu sitio</p>
                 </div>
             </div>
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Ver sitio
-            </a>
+<div class="flex items-center gap-4">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Ver sitio
+                </a>
+                <div class="h-6 w-px bg-white/20"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-white text-sm font-medium">{{ Auth::user()->name }}</p>
+                        <p class="text-white/60 text-xs">{{ Auth::user()->email }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                            </svg>
+                            <span class="hidden sm:inline">Salir</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
     </header>
 

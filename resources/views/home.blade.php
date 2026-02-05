@@ -21,7 +21,11 @@
             <div class="hidden md:flex items-center gap-8">
                 <a href="#beneficios" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Beneficios</a>
                 <a href="#contacto" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Contacto</a>
-                <a href="{{ route('admin.edit') }}" class="text-white/70 hover:text-white transition-colors text-xs">Admin</a>
+                @auth
+                    <a href="{{ route('admin.edit') }}" class="text-white/70 hover:text-white transition-colors text-xs">Admin</a>
+                @else
+                    <a href="{{ route('login') }}" class="text-white/70 hover:text-white transition-colors text-xs">Acceder</a>
+                @endauth
             </div>
         </nav>
     </header>
@@ -163,7 +167,11 @@
                 <div class="flex items-center gap-6 text-white/70 text-sm">
                     <a href="#" class="hover:text-white transition-colors">Privacidad</a>
                     <a href="#" class="hover:text-white transition-colors">Términos</a>
-                    <a href="{{ route('admin.edit') }}" class="hover:text-white transition-colors">Administrador</a>
+                    @auth
+                        <a href="{{ route('admin.edit') }}" class="hover:text-white transition-colors">Administrador</a>
+                    @else
+                        <a href="{{ route('login') }}" class="hover:text-white transition-colors">Acceder</a>
+                    @endauth
                 </div>
                 <p class="text-white/50 text-sm">
                     © {{ date('Y') }} {{ $config['brand_name'] }}. Todos los derechos reservados.
