@@ -99,15 +99,15 @@
                     </h2>
                 </div>
                 <div class="p-6 grid md:grid-cols-2 gap-6">
-                    <div>
+                    <div class="field-group">
                         <label for="brand_name" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['brand_name']['label'] }}</label>
-                        <input type="text" id="brand_name" name="brand_name" value="{{ old('brand_name', $config['brand_name']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                        <input type="text" id="brand_name" name="brand_name" value="{{ old('brand_name', $config['brand_name']) }}" maxlength="100"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
-                    <div>
+                    <div class="field-group">
                         <label for="contact_email" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['contact_email']['label'] }}</label>
                         <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $config['contact_email']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
                 </div>
             </div>
@@ -123,20 +123,20 @@
                     </h2>
                 </div>
                 <div class="p-6 space-y-6">
-                    <div>
+                    <div class="field-group">
                         <label for="hero_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_title']['label'] }}</label>
-                        <input type="text" id="hero_title" name="hero_title" value="{{ old('hero_title', $config['hero_title']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                        <input type="text" id="hero_title" name="hero_title" value="{{ old('hero_title', $config['hero_title']) }}" maxlength="255"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none">
                     </div>
-                    <div>
+                    <div class="field-group">
                         <label for="hero_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_subtitle']['label'] }}</label>
-                        <input type="text" id="hero_subtitle" name="hero_subtitle" value="{{ old('hero_subtitle', $config['hero_subtitle']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                        <input type="text" id="hero_subtitle" name="hero_subtitle" value="{{ old('hero_subtitle', $config['hero_subtitle']) }}" maxlength="255"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none">
                     </div>
-                    <div class="md:w-1/2">
+                    <div class="field-group md:w-1/2">
                         <label for="hero_cta" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_cta']['label'] }}</label>
-                        <input type="text" id="hero_cta" name="hero_cta" value="{{ old('hero_cta', $config['hero_cta']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                        <input type="text" id="hero_cta" name="hero_cta" value="{{ old('hero_cta', $config['hero_cta']) }}" maxlength="50"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none">
                     </div>
                 </div>
             </div>
@@ -153,15 +153,15 @@
                 </div>
                 <div class="p-6 space-y-6">
                     <div class="grid md:grid-cols-2 gap-6">
-                        <div>
+                        <div class="field-group">
                             <label for="benefits_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['benefits_title']['label'] }}</label>
-                            <input type="text" id="benefits_title" name="benefits_title" value="{{ old('benefits_title', $config['benefits_title']) }}"
-                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                            <input type="text" id="benefits_title" name="benefits_title" value="{{ old('benefits_title', $config['benefits_title']) }}" maxlength="100"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none">
                         </div>
-                        <div>
+                        <div class="field-group">
                             <label for="benefits_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['benefits_subtitle']['label'] }}</label>
-                            <textarea id="benefits_subtitle" name="benefits_subtitle" rows="2"
-                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefits_subtitle', $config['benefits_subtitle']) }}</textarea>
+                            <textarea id="benefits_subtitle" name="benefits_subtitle" rows="2" maxlength="500"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none resize-none">{{ old('benefits_subtitle', $config['benefits_subtitle']) }}</textarea>
                         </div>
                     </div>
 
@@ -173,15 +173,15 @@
                                 <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">1</span>
                                 Beneficio 1
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit1_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
-                                <input type="text" id="benefit1_title" name="benefit1_title" value="{{ old('benefit1_title', $config['benefit1_title']) }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                                <input type="text" id="benefit1_title" name="benefit1_title" value="{{ old('benefit1_title', $config['benefit1_title']) }}" maxlength="100"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none">
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit1_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
-                                <textarea id="benefit1_desc" name="benefit1_desc" rows="4"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit1_desc', $config['benefit1_desc']) }}</textarea>
+                                <textarea id="benefit1_desc" name="benefit1_desc" rows="4" maxlength="500"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none resize-none">{{ old('benefit1_desc', $config['benefit1_desc']) }}</textarea>
                             </div>
                         </div>
 
@@ -191,15 +191,15 @@
                                 <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">2</span>
                                 Beneficio 2
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit2_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
-                                <input type="text" id="benefit2_title" name="benefit2_title" value="{{ old('benefit2_title', $config['benefit2_title']) }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                                <input type="text" id="benefit2_title" name="benefit2_title" value="{{ old('benefit2_title', $config['benefit2_title']) }}" maxlength="100"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none">
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit2_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
-                                <textarea id="benefit2_desc" name="benefit2_desc" rows="4"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit2_desc', $config['benefit2_desc']) }}</textarea>
+                                <textarea id="benefit2_desc" name="benefit2_desc" rows="4" maxlength="500"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none resize-none">{{ old('benefit2_desc', $config['benefit2_desc']) }}</textarea>
                             </div>
                         </div>
 
@@ -209,15 +209,15 @@
                                 <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">3</span>
                                 Beneficio 3
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit3_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
-                                <input type="text" id="benefit3_title" name="benefit3_title" value="{{ old('benefit3_title', $config['benefit3_title']) }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                                <input type="text" id="benefit3_title" name="benefit3_title" value="{{ old('benefit3_title', $config['benefit3_title']) }}" maxlength="100"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none">
                             </div>
-                            <div>
+                            <div class="field-group">
                                 <label for="benefit3_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
-                                <textarea id="benefit3_desc" name="benefit3_desc" rows="4"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit3_desc', $config['benefit3_desc']) }}</textarea>
+                                <textarea id="benefit3_desc" name="benefit3_desc" rows="4" maxlength="500"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all outline-none resize-none">{{ old('benefit3_desc', $config['benefit3_desc']) }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -235,20 +235,20 @@
                     </h2>
                 </div>
                 <div class="p-6 space-y-6">
-                    <div>
+                    <div class="field-group">
                         <label for="cta_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_title']['label'] }}</label>
-                        <input type="text" id="cta_title" name="cta_title" value="{{ old('cta_title', $config['cta_title']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                        <input type="text" id="cta_title" name="cta_title" value="{{ old('cta_title', $config['cta_title']) }}" maxlength="255"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
-                    <div>
+                    <div class="field-group">
                         <label for="cta_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_subtitle']['label'] }}</label>
-                        <textarea id="cta_subtitle" name="cta_subtitle" rows="2"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none resize-none">{{ old('cta_subtitle', $config['cta_subtitle']) }}</textarea>
+                        <textarea id="cta_subtitle" name="cta_subtitle" rows="2" maxlength="500"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none resize-none">{{ old('cta_subtitle', $config['cta_subtitle']) }}</textarea>
                     </div>
-                    <div class="md:w-1/2">
+                    <div class="field-group md:w-1/2">
                         <label for="cta_button" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_button']['label'] }}</label>
-                        <input type="text" id="cta_button" name="cta_button" value="{{ old('cta_button', $config['cta_button']) }}"
-                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                        <input type="text" id="cta_button" name="cta_button" value="{{ old('cta_button', $config['cta_button']) }}" maxlength="50"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
                 </div>
             </div>
@@ -283,5 +283,43 @@
             Panel de administración de {{ $config['brand_name'] }}
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.Validator) {
+                // Configuración de validación para todos los campos
+                Validator.init('#config-form', {
+                    fields: {
+                        brand_name: ['required', { maxLength: 100 }],
+                        contact_email: ['required', 'email'],
+                        hero_title: ['required', { maxLength: 255 }],
+                        hero_subtitle: ['required', { maxLength: 255 }],
+                        hero_cta: ['required', { maxLength: 50 }],
+                        benefits_title: ['required', { maxLength: 100 }],
+                        benefits_subtitle: ['required', { maxLength: 500 }],
+                        benefit1_title: ['required', { maxLength: 100 }],
+                        benefit1_desc: ['required', { maxLength: 500 }],
+                        benefit2_title: ['required', { maxLength: 100 }],
+                        benefit2_desc: ['required', { maxLength: 500 }],
+                        benefit3_title: ['required', { maxLength: 100 }],
+                        benefit3_desc: ['required', { maxLength: 500 }],
+                        cta_title: ['required', { maxLength: 255 }],
+                        cta_subtitle: ['required', { maxLength: 500 }],
+                        cta_button: ['required', { maxLength: 50 }]
+                    }
+                });
+
+                // Añadir contadores de caracteres a campos de texto largo
+                Validator.addCharCounter('#hero_title', 255);
+                Validator.addCharCounter('#hero_subtitle', 255);
+                Validator.addCharCounter('#benefits_subtitle', 500);
+                Validator.addCharCounter('#benefit1_desc', 500);
+                Validator.addCharCounter('#benefit2_desc', 500);
+                Validator.addCharCounter('#benefit3_desc', 500);
+                Validator.addCharCounter('#cta_title', 255);
+                Validator.addCharCounter('#cta_subtitle', 500);
+            }
+        });
+    </script>
 </body>
 </html>

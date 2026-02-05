@@ -52,17 +52,17 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}" class="space-y-6">
+            <form id="login-form" method="POST" action="{{ route('login') }}" class="space-y-6">
                 @csrf
 
                 <!-- Email -->
-                <div>
+                <div class="field-group">
                     <label for="email" class="block text-sm font-medium text-[#374151] mb-2">
                         Correo electrónico
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#374151]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#374151]/40 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
                             </svg>
                         </div>
@@ -71,23 +71,22 @@
                             id="email"
                             name="email"
                             value="{{ old('email') }}"
-                            required
                             autofocus
                             autocomplete="email"
                             placeholder="tu@email.com"
-                            class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none @error('email') border-red-300 @enderror"
+                            class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none @error('email') border-red-300 @enderror"
                         >
                     </div>
                 </div>
 
                 <!-- Password -->
-                <div>
+                <div class="field-group">
                     <label for="password" class="block text-sm font-medium text-[#374151] mb-2">
                         Contraseña
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#374151]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#374151]/40 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                         </div>
@@ -95,10 +94,9 @@
                             type="password"
                             id="password"
                             name="password"
-                            required
                             autocomplete="current-password"
                             placeholder="••••••••"
-                            class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none"
+                            class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none"
                         >
                     </div>
                 </div>
@@ -138,5 +136,18 @@
             </a>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.Validator) {
+                Validator.init('#login-form', {
+                    fields: {
+                        email: ['required', 'email'],
+                        password: ['required', { minLength: 6 }]
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
