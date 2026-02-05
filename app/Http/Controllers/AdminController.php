@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Config;
+use App\Models\Product;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -33,6 +34,10 @@ class AdminController extends Controller
         'benefit3_title' => ['label' => 'Beneficio 3 - Título', 'type' => 'text', 'default' => 'Soporte dedicado'],
         'benefit3_desc' => ['label' => 'Beneficio 3 - Descripción', 'type' => 'textarea', 'default' => 'Un equipo de expertos disponible para ayudarte. Resolvemos tus dudas y te acompañamos en cada paso de la implementación y uso del sistema.'],
 
+        // Products section
+        'products_title' => ['label' => 'Productos - Título', 'type' => 'text', 'default' => 'Productos Destacados'],
+        'products_subtitle' => ['label' => 'Productos - Subtítulo', 'type' => 'textarea', 'default' => 'Descubre nuestras soluciones diseñadas para impulsar tu negocio al siguiente nivel.'],
+
         // CTA section
         'cta_title' => ['label' => 'CTA - Título', 'type' => 'text', 'default' => 'Empieza hoy mismo a transformar tu negocio'],
         'cta_subtitle' => ['label' => 'CTA - Subtítulo', 'type' => 'textarea', 'default' => 'Únete a cientos de empresas que ya confían en nosotros para gestionar sus operaciones de forma eficiente.'],
@@ -42,13 +47,16 @@ class AdminController extends Controller
     public function showHome()
     {
         $config = $this->getAllConfig();
-        return view('home', compact('config'));
+        $products = Product::featured()->ordered()->get();
+
+        return view('home', compact('config', 'products'));
     }
 
     public function edit()
     {
         $config = $this->getAllConfig();
         $fields = $this->fields;
+
         return view('admin.edit', compact('config', 'fields'));
     }
 
@@ -77,6 +85,7 @@ class AdminController extends Controller
         foreach ($this->fields as $key => $field) {
             $config[$key] = Config::get($key, $field['default']);
         }
+
         return $config;
     }
 }

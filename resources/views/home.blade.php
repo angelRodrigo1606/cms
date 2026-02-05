@@ -20,6 +20,7 @@
             </div>
             <div class="hidden md:flex items-center gap-8">
                 <a href="#beneficios" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Beneficios</a>
+                <a href="#productos" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Productos</a>
                 <a href="#contacto" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Contacto</a>
                 @auth
                     <a href="{{ route('admin.edit') }}" class="text-white/70 hover:text-white transition-colors text-xs">Admin</a>
@@ -70,7 +71,7 @@
     </section>
 
     <!-- Benefits Section -->
-    <section id="beneficios" class="py-20 lg:py-28 bg-[#F3F4F6]">
+    <section id="beneficios" class="py-20 lg:py-48 bg-[#F3F4F6]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-[#1E3A8A] mb-4">
@@ -124,8 +125,57 @@
         </div>
     </section>
 
+    <!-- Products Section -->
+    @if($products->isNotEmpty())
+    <section id="productos" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#1E3A8A] mb-4">
+                    {{ $config['products_title'] }}
+                </h2>
+                <p class="text-[#374151] text-lg max-w-2xl mx-auto">
+                    {{ $config['products_subtitle'] }}
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($products as $product)
+                <div class="bg-[#F3F4F6] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <!-- Product Image -->
+                    <div class="aspect-[4/3] bg-gray-200 overflow-hidden">
+                        @if($product->image_url)
+                            <img src="{{ $product->image_url }}" alt="{{ $product->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E3A8A]/10 to-[#10B981]/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-[#1E3A8A]/20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            </div>
+                        @endif
+                    </div>
+                    <!-- Product Info -->
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-[#1E3A8A] mb-2">{{ $product->title }}</h3>
+                        <p class="text-[#374151] text-sm mb-4 line-clamp-2">{{ $product->description }}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-[#10B981]">${{ number_format($product->price, 2) }}</span>
+                            <a href="#contacto" class="inline-flex items-center gap-1 text-[#F97316] hover:text-[#EA580C] font-medium text-sm transition-colors">
+                                Mas info
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
     <!-- CTA Section -->
-    <section id="contacto" class="relative py-24 lg:py-32 overflow-hidden">
+    <section id="contacto" class="relative py-32 lg:py-56 overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0">
             <img

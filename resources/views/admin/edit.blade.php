@@ -28,6 +28,12 @@
                 </div>
             </div>
 <div class="flex items-center gap-4">
+                <a href="{{ route('admin.products.index') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                    Productos
+                </a>
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -224,6 +230,51 @@
                 </div>
             </div>
 
+            <!-- Products Section -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-[#F97316]/5 px-6 py-4 border-b border-[#F97316]/10">
+                    <h2 class="font-semibold text-[#F97316] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                        Seccion de Productos
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="field-group">
+                            <label for="products_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['products_title']['label'] }}</label>
+                            <input type="text" id="products_title" name="products_title" value="{{ old('products_title', $config['products_title']) }}" maxlength="100"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none">
+                        </div>
+                        <div class="field-group">
+                            <label for="products_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['products_subtitle']['label'] }}</label>
+                            <textarea id="products_subtitle" name="products_subtitle" rows="2" maxlength="500"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none resize-none">{{ old('products_subtitle', $config['products_subtitle']) }}</textarea>
+                        </div>
+                    </div>
+                    <div class="bg-[#F97316]/5 rounded-xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-[#F97316]/10 rounded-lg flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#F97316]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-[#374151]">Gestionar productos</p>
+                                <p class="text-xs text-gray-500">Agrega, edita o elimina productos destacados</p>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.products.index') }}" class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-medium px-4 py-2 rounded-lg transition-colors text-sm">
+                            Ir a productos
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <!-- CTA Section -->
             <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
                 <div class="bg-[#1E3A8A]/5 px-6 py-4 border-b border-[#1E3A8A]/10">
@@ -231,7 +282,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                         </svg>
-                        Sección CTA (Llamada a la Acción)
+                        Seccion CTA (Llamada a la Accion)
                     </h2>
                 </div>
                 <div class="p-6 space-y-6">
@@ -303,6 +354,8 @@
                         benefit2_desc: ['required', { maxLength: 500 }],
                         benefit3_title: ['required', { maxLength: 100 }],
                         benefit3_desc: ['required', { maxLength: 500 }],
+                        products_title: ['required', { maxLength: 100 }],
+                        products_subtitle: ['required', { maxLength: 500 }],
                         cta_title: ['required', { maxLength: 255 }],
                         cta_subtitle: ['required', { maxLength: 500 }],
                         cta_button: ['required', { maxLength: 50 }]
@@ -316,6 +369,7 @@
                 Validator.addCharCounter('#benefit1_desc', 500);
                 Validator.addCharCounter('#benefit2_desc', 500);
                 Validator.addCharCounter('#benefit3_desc', 500);
+                Validator.addCharCounter('#products_subtitle', 500);
                 Validator.addCharCounter('#cta_title', 255);
                 Validator.addCharCounter('#cta_subtitle', 500);
             }
