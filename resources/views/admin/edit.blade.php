@@ -1,33 +1,261 @@
 <!doctype html>
-<html>
+<html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Administrador</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrador | {{ $config['brand_name'] }}</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body>
-    <h2>Editar H1 de la página principal</h2>
-
-    @if(session('status'))
-        <div style="color:green">{{ session('status') }}</div>
-    @endif
-
-    @if($errors->any())
-        <div style="color:red">
-            <ul>
-                @foreach($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
+<body class="antialiased bg-[#F3F4F6] min-h-screen">
+    <!-- Header -->
+    <header class="bg-[#1E3A8A] shadow-lg">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg">Panel de Administración</h1>
+                    <p class="text-white/60 text-sm">Gestiona el contenido de tu sitio</p>
+                </div>
+            </div>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Ver sitio
+            </a>
         </div>
-    @endif
+    </header>
 
-    <form method="POST" action="{{ route('admin.update') }}">
-        @csrf
-        <label for="home_h1">Texto H1</label><br>
-        <input id="home_h1" name="home_h1" type="text" value="{{ old('home_h1', $h1) }}" style="width:400px"><br><br>
-        <button type="submit">Guardar</button>
-    </form>
+    <main class="max-w-5xl mx-auto px-6 py-8">
+        <!-- Status Messages -->
+        @if(session('status'))
+            <div class="mb-6 bg-[#10B981]/10 border border-[#10B981]/20 rounded-xl p-4 flex items-center gap-3">
+                <div class="w-8 h-8 bg-[#10B981] rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <p class="text-[#10B981] font-medium">{{ session('status') }}</p>
+            </div>
+        @endif
 
-    <p><a href="{{ route('home') }}">Volver a la página principal</a></p>
+        @if($errors->any())
+            <div class="mb-6 bg-red-50 border border-red-200 rounded-xl p-4">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <p class="text-red-600 font-medium">Por favor corrige los siguientes errores:</p>
+                </div>
+                <ul class="ml-11 text-red-600 text-sm space-y-1">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('admin.update') }}" class="space-y-6">
+            @csrf
+
+            <!-- Brand Section -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-[#1E3A8A]/5 px-6 py-4 border-b border-[#1E3A8A]/10">
+                    <h2 class="font-semibold text-[#1E3A8A] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        Información de la Marca
+                    </h2>
+                </div>
+                <div class="p-6 grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="brand_name" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['brand_name']['label'] }}</label>
+                        <input type="text" id="brand_name" name="brand_name" value="{{ old('brand_name', $config['brand_name']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                    </div>
+                    <div>
+                        <label for="contact_email" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['contact_email']['label'] }}</label>
+                        <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $config['contact_email']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-[#F97316]/5 px-6 py-4 border-b border-[#F97316]/10">
+                    <h2 class="font-semibold text-[#F97316] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Sección Hero (Principal)
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <label for="hero_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_title']['label'] }}</label>
+                        <input type="text" id="hero_title" name="hero_title" value="{{ old('hero_title', $config['hero_title']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                    </div>
+                    <div>
+                        <label for="hero_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_subtitle']['label'] }}</label>
+                        <input type="text" id="hero_subtitle" name="hero_subtitle" value="{{ old('hero_subtitle', $config['hero_subtitle']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                    </div>
+                    <div class="md:w-1/2">
+                        <label for="hero_cta" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_cta']['label'] }}</label>
+                        <input type="text" id="hero_cta" name="hero_cta" value="{{ old('hero_cta', $config['hero_cta']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-colors outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-[#10B981]/5 px-6 py-4 border-b border-[#10B981]/10">
+                    <h2 class="font-semibold text-[#10B981] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                        Sección de Beneficios
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="benefits_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['benefits_title']['label'] }}</label>
+                            <input type="text" id="benefits_title" name="benefits_title" value="{{ old('benefits_title', $config['benefits_title']) }}"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                        </div>
+                        <div>
+                            <label for="benefits_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['benefits_subtitle']['label'] }}</label>
+                            <textarea id="benefits_subtitle" name="benefits_subtitle" rows="2"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefits_subtitle', $config['benefits_subtitle']) }}</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Benefit Cards -->
+                    <div class="grid md:grid-cols-3 gap-6 pt-4 border-t border-gray-100">
+                        <!-- Benefit 1 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 text-sm font-medium text-[#1E3A8A]">
+                                <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">1</span>
+                                Beneficio 1
+                            </div>
+                            <div>
+                                <label for="benefit1_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
+                                <input type="text" id="benefit1_title" name="benefit1_title" value="{{ old('benefit1_title', $config['benefit1_title']) }}"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                            </div>
+                            <div>
+                                <label for="benefit1_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
+                                <textarea id="benefit1_desc" name="benefit1_desc" rows="4"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit1_desc', $config['benefit1_desc']) }}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Benefit 2 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 text-sm font-medium text-[#1E3A8A]">
+                                <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">2</span>
+                                Beneficio 2
+                            </div>
+                            <div>
+                                <label for="benefit2_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
+                                <input type="text" id="benefit2_title" name="benefit2_title" value="{{ old('benefit2_title', $config['benefit2_title']) }}"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                            </div>
+                            <div>
+                                <label for="benefit2_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
+                                <textarea id="benefit2_desc" name="benefit2_desc" rows="4"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit2_desc', $config['benefit2_desc']) }}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Benefit 3 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 text-sm font-medium text-[#1E3A8A]">
+                                <span class="w-6 h-6 bg-[#1E3A8A] text-white rounded-full flex items-center justify-center text-xs">3</span>
+                                Beneficio 3
+                            </div>
+                            <div>
+                                <label for="benefit3_title" class="block text-xs text-[#374151]/70 mb-1">Título</label>
+                                <input type="text" id="benefit3_title" name="benefit3_title" value="{{ old('benefit3_title', $config['benefit3_title']) }}"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none">
+                            </div>
+                            <div>
+                                <label for="benefit3_desc" class="block text-xs text-[#374151]/70 mb-1">Descripción</label>
+                                <textarea id="benefit3_desc" name="benefit3_desc" rows="4"
+                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-colors outline-none resize-none">{{ old('benefit3_desc', $config['benefit3_desc']) }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-[#1E3A8A]/5 px-6 py-4 border-b border-[#1E3A8A]/10">
+                    <h2 class="font-semibold text-[#1E3A8A] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                        </svg>
+                        Sección CTA (Llamada a la Acción)
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <label for="cta_title" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_title']['label'] }}</label>
+                        <input type="text" id="cta_title" name="cta_title" value="{{ old('cta_title', $config['cta_title']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                    </div>
+                    <div>
+                        <label for="cta_subtitle" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_subtitle']['label'] }}</label>
+                        <textarea id="cta_subtitle" name="cta_subtitle" rows="2"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none resize-none">{{ old('cta_subtitle', $config['cta_subtitle']) }}</textarea>
+                    </div>
+                    <div class="md:w-1/2">
+                        <label for="cta_button" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_button']['label'] }}</label>
+                        <input type="text" id="cta_button" name="cta_button" value="{{ old('cta_button', $config['cta_button']) }}"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-colors outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-center justify-end gap-4 pt-4">
+                <a href="{{ route('home') }}" class="px-6 py-3 text-[#374151] hover:text-[#1E3A8A] font-medium transition-colors">
+                    Cancelar
+                </a>
+                <button type="submit"
+                    class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-8 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-6 border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 text-center text-sm text-[#374151]/60">
+            Panel de administración de {{ $config['brand_name'] }}
+        </div>
+    </footer>
 </body>
 </html>

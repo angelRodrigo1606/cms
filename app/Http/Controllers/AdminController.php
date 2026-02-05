@@ -7,20 +7,76 @@ use App\Models\Config;
 
 class AdminController extends Controller
 {
+    protected array $fields = [
+        // Brand
+        'brand_name' => ['label' => 'Nombre de la marca', 'type' => 'text', 'default' => 'GestiónPro'],
+        'contact_email' => ['label' => 'Email de contacto', 'type' => 'email', 'default' => 'contacto@gestionpro.com'],
+
+        // Hero
+        'hero_title' => ['label' => 'Hero - Título principal', 'type' => 'text', 'default' => 'Impulsamos tu negocio hacia el futuro'],
+        'hero_subtitle' => ['label' => 'Hero - Subtítulo', 'type' => 'text', 'default' => 'Soluciones de gestión empresarial rápidas, seguras y escalables.'],
+        'hero_cta' => ['label' => 'Hero - Texto del botón', 'type' => 'text', 'default' => 'Solicita una demo'],
+
+        // Benefits section
+        'benefits_title' => ['label' => 'Beneficios - Título', 'type' => 'text', 'default' => '¿Por qué elegirnos?'],
+        'benefits_subtitle' => ['label' => 'Beneficios - Subtítulo', 'type' => 'textarea', 'default' => 'Ofrecemos las herramientas que tu empresa necesita para crecer y competir en el mercado actual.'],
+
+        // Benefit 1
+        'benefit1_title' => ['label' => 'Beneficio 1 - Título', 'type' => 'text', 'default' => 'Rendimiento superior'],
+        'benefit1_desc' => ['label' => 'Beneficio 1 - Descripción', 'type' => 'textarea', 'default' => 'Procesa miles de operaciones en segundos. Nuestra infraestructura está optimizada para que tu equipo trabaje sin interrupciones ni tiempos de espera.'],
+
+        // Benefit 2
+        'benefit2_title' => ['label' => 'Beneficio 2 - Título', 'type' => 'text', 'default' => 'Seguridad garantizada'],
+        'benefit2_desc' => ['label' => 'Beneficio 2 - Descripción', 'type' => 'textarea', 'default' => 'Tus datos están protegidos con encriptación de nivel bancario. Cumplimos con las normativas más exigentes para que operes con total tranquilidad.'],
+
+        // Benefit 3
+        'benefit3_title' => ['label' => 'Beneficio 3 - Título', 'type' => 'text', 'default' => 'Soporte dedicado'],
+        'benefit3_desc' => ['label' => 'Beneficio 3 - Descripción', 'type' => 'textarea', 'default' => 'Un equipo de expertos disponible para ayudarte. Resolvemos tus dudas y te acompañamos en cada paso de la implementación y uso del sistema.'],
+
+        // CTA section
+        'cta_title' => ['label' => 'CTA - Título', 'type' => 'text', 'default' => 'Empieza hoy mismo a transformar tu negocio'],
+        'cta_subtitle' => ['label' => 'CTA - Subtítulo', 'type' => 'textarea', 'default' => 'Únete a cientos de empresas que ya confían en nosotros para gestionar sus operaciones de forma eficiente.'],
+        'cta_button' => ['label' => 'CTA - Texto del botón', 'type' => 'text', 'default' => 'Contáctanos'],
+    ];
+
     public function showHome()
     {
-        $h1 = Config::get('home_h1', 'Título por defecto');
-        return view('home', compact('h1'));
+        $config = $this->getAllConfig();
+        return view('home', compact('config'));
     }
+
     public function edit()
     {
-        $h1 = Config::get('home_h1', '');
-        return view('admin.edit', compact('h1'));
+        $config = $this->getAllConfig();
+        $fields = $this->fields;
+        return view('admin.edit', compact('config', 'fields'));
     }
+
     public function update(Request $request)
     {
-        $request->validate(['home_h1' => 'required|string|max:255',]);
-        Config::updateOrCreate(['key' => 'home_h1'], ['value' => $request->input('home_h1')]);
-        return redirect()->route('admin.edit')->with('status', 'Título guardado correctamente.');
+        $rules = [];
+        foreach ($this->fields as $key => $field) {
+            $rules[$key] = 'required|string|max:1000';
+        }
+
+        $request->validate($rules);
+
+        foreach ($this->fields as $key => $field) {
+            Config::updateOrCreate(
+                ['key' => $key],
+                ['value' => $request->input($key)]
+            );
+        }
+
+        return redirect()->route('admin.edit')->with('status', 'Configuración guardada correctamente.');
+    }
+
+    protected function getAllConfig(): array
+    {
+        $config = [];
+        foreach ($this->fields as $key => $field) {
+            $config[$key] = Config::get($key, $field['default']);
+        }
+        return $config;
     }
 }
