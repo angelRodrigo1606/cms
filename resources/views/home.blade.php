@@ -16,9 +16,9 @@
     <!-- Header -->
     <header class="absolute top-0 left-0 right-0 z-50">
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div class="text-white font-bold text-xl tracking-tight">
-                {{ $config['brand_name'] }}
-            </div>
+            <a href="{{ route('home') }}" class="flex items-center">
+                <img src="{{ $config['brand_logo'] ? Storage::url('sections/' . $config['brand_logo']) : asset('logo.jpg') }}" alt="{{ $config['brand_name'] }}" class="h-10 object-contain">
+            </a>
             <div class="hidden md:flex items-center gap-8">
                 <a href="#beneficios" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Beneficios</a>
                 <a href="#productos" class="text-white/90 hover:text-white transition-colors text-sm font-medium">Productos</a>

@@ -108,16 +108,37 @@
                                 Informacion de la Marca
                             </h2>
                         </div>
-                        <div class="p-6 grid md:grid-cols-2 gap-6">
-                            <div class="field-group">
-                                <label for="brand_name" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['brand_name']['label'] }}</label>
-                                <input type="text" id="brand_name" name="brand_name" value="{{ old('brand_name', $config['brand_name']) }}" maxlength="100"
-                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
+                        <div class="p-6 space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="field-group">
+                                    <label for="brand_name" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['brand_name']['label'] }}</label>
+                                    <input type="text" id="brand_name" name="brand_name" value="{{ old('brand_name', $config['brand_name']) }}" maxlength="100"
+                                        class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
+                                </div>
+                                <div class="field-group">
+                                    <label for="contact_email" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['contact_email']['label'] }}</label>
+                                    <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $config['contact_email']) }}"
+                                        class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
+                                </div>
                             </div>
-                            <div class="field-group">
-                                <label for="contact_email" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['contact_email']['label'] }}</label>
-                                <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $config['contact_email']) }}"
-                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
+                            <!-- Brand Logo -->
+                            <div class="field-group pt-4 border-t border-gray-100">
+                                <label for="brand_logo" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['brand_logo']['label'] }}</label>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-32 h-16 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                        @if($config['brand_logo'])
+                                            <img src="{{ Storage::url('sections/' . $config['brand_logo']) }}" alt="Logo actual" class="max-w-full max-h-full object-contain" id="brand_logo_preview">
+                                        @else
+                                            <img src="{{ asset('logo.jpg') }}" alt="Logo por defecto" class="max-w-full max-h-full object-contain" id="brand_logo_preview">
+                                        @endif
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="brand_logo" name="brand_logo" accept="image/jpeg,image/png,image/webp"
+                                            class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#1E3A8A]/5 file:text-[#1E3A8A] hover:file:bg-[#1E3A8A]/10 file:cursor-pointer"
+                                            onchange="previewImage(this, 'brand_logo_preview'); previewImage(this, 'preview_brand_logo');">
+                                        <p class="text-xs text-gray-400 mt-2">JPEG, PNG o WebP. Recomendado: 200x60px</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -131,7 +152,7 @@
                         <div class="preview-section">
                             <div class="bg-[#1E3A8A] px-4 py-3">
                                 <div class="flex items-center justify-between">
-                                    <span id="preview_brand_name" class="text-white font-bold text-sm">{{ $config['brand_name'] }}</span>
+                                    <img id="preview_brand_logo" src="{{ $config['brand_logo'] ? Storage::url('sections/' . $config['brand_logo']) : asset('logo.jpg') }}" alt="Logo" class="h-8 object-contain">
                                     <div class="flex gap-3 text-white/70 text-xs">
                                         <span>Beneficios</span>
                                         <span>Contacto</span>

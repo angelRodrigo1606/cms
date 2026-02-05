@@ -12,6 +12,7 @@ class AdminController extends Controller
     protected array $fields = [
         // Brand
         'brand_name' => ['label' => 'Nombre de la marca', 'type' => 'text', 'default' => 'GestiónPro'],
+        'brand_logo' => ['label' => 'Logo de la marca', 'type' => 'image', 'default' => ''],
         'contact_email' => ['label' => 'Email de contacto', 'type' => 'email', 'default' => 'contacto@gestionpro.com'],
 
         // Hero
