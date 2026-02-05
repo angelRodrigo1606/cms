@@ -61,7 +61,7 @@ class AuthController extends Controller
 
     protected function throttleKey(Request $request): string
     {
-        return strtolower($request->input('email')) . '|' . $request->ip();
+        return strtolower($request->input('email')).'|'.$request->ip();
     }
 
     protected function checkRateLimit(Request $request): void

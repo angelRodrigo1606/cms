@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('configs', function (Blueprint $table) {
-            $table->id(); 
-            $table->string('key')->unique(); 
-            $table->text('value')->nullable(); 
+            $table->id();
+            $table->string('key')->unique();
+            $table->text('value')->nullable();
             $table->timestamps();
         });
     }
