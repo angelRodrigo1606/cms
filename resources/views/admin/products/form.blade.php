@@ -9,6 +9,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
     </style>
 </head>
 <body class="antialiased bg-[#F3F4F6] min-h-screen">
@@ -66,20 +68,20 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
-                        Informacion del Producto
+                        Información del Producto
                     </h2>
                 </div>
                 <div class="p-6 space-y-6">
                     <!-- Title -->
                     <div>
-                        <label for="title" class="block text-sm font-medium text-[#374151] mb-2">Titulo *</label>
+                        <label for="title" class="block text-sm font-medium text-[#374151] mb-2">Título *</label>
                         <input type="text" id="title" name="title" value="{{ old('title', $product->title ?? '') }}" required maxlength="255"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
 
                     <!-- Description -->
                     <div>
-                        <label for="description" class="block text-sm font-medium text-[#374151] mb-2">Descripcion *</label>
+                        <label for="description" class="block text-sm font-medium text-[#374151] mb-2">Descripción *</label>
                         <textarea id="description" name="description" rows="4" required maxlength="1000"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none resize-none">{{ old('description', $product->description ?? '') }}</textarea>
                     </div>
@@ -112,7 +114,7 @@
                             <div class="flex-1">
                                 <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp"
                                     class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#1E3A8A]/5 file:text-[#1E3A8A] hover:file:bg-[#1E3A8A]/10 file:cursor-pointer">
-                                <p class="text-xs text-gray-400 mt-2">JPEG, PNG o WebP. Maximo 2MB.</p>
+                                <p class="text-xs text-gray-400 mt-2">JPEG, PNG o WebP. Máximo 2MB.</p>
                             </div>
                         </div>
                     </div>
@@ -120,10 +122,10 @@
                     <!-- Sort Order & Featured -->
                     <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
                         <div>
-                            <label for="sort_order" class="block text-sm font-medium text-[#374151] mb-2">Orden de visualizacion</label>
+                            <label for="sort_order" class="block text-sm font-medium text-[#374151] mb-2">Orden de visualización</label>
                             <input type="number" id="sort_order" name="sort_order" value="{{ old('sort_order', $product->sort_order ?? 0) }}" min="0"
                                 class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
-                            <p class="text-xs text-gray-400 mt-1">Menor numero = aparece primero</p>
+                            <p class="text-xs text-gray-400 mt-1">Menor número = aparece primero</p>
                         </div>
                         <div class="flex items-center">
                             <label class="relative inline-flex items-center cursor-pointer">

@@ -9,6 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: 'Inter', sans-serif; }
+        input:focus { box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
     </style>
 </head>
 <body class="antialiased bg-[#F3F4F6] min-h-screen flex items-center justify-center p-6">
@@ -25,7 +26,7 @@
         </div>
 
         <!-- Login Card -->
-        <div class="bg-white rounded-2xl shadow-sm p-8">
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
             <!-- Status Messages -->
             @if(session('status'))
                 <div class="mb-6 bg-[#10B981]/10 border border-[#10B981]/20 rounded-xl p-4 flex items-center gap-3">

@@ -9,6 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
     </style>
 </head>
 <body class="antialiased bg-[#F3F4F6] min-h-screen">
@@ -85,7 +86,7 @@
             <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
                 <div class="divide-y divide-gray-100">
                     @foreach($products as $product)
-                        <div class="p-4 hover:bg-gray-50 transition-colors flex items-center gap-4">
+                        <div class="p-4 hover:bg-[#1E3A8A]/[0.02] transition-all duration-200 flex items-center gap-4">
                             <!-- Image -->
                             <div class="w-16 h-16 bg-gray-100 rounded-lg flex-shrink-0 overflow-hidden">
                                 @if($product->image_url)
@@ -150,7 +151,7 @@
     <!-- Footer -->
     <footer class="py-6 border-t border-gray-200 bg-[#F3F4F6] mt-auto">
         <div class="max-w-5xl mx-auto px-6 text-center text-sm text-[#374151]/60">
-            Gestionar productos destacados
+            Gestión de productos destacados
         </div>
     </footer>
 </body>

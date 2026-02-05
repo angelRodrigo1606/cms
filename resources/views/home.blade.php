@@ -10,6 +10,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
     </style>
 </head>
 <body class="antialiased">
@@ -46,15 +52,16 @@
 
         <!-- Content -->
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 animate-fade-in-up">
                 {{ $config['hero_title'] }}
             </h1>
-            <p class="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p class="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up" style="animation-delay: 0.1s;">
                 {{ $config['hero_subtitle'] }}
             </p>
             <a
                 href="#contacto"
-                class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 animate-fade-in-up"
+                style="animation-delay: 0.2s;"
             >
                 {{ $config['hero_cta'] }}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -72,7 +79,7 @@
     </section>
 
     <!-- Benefits Section -->
-    <section id="beneficios" class="py-20 lg:py-48 bg-[#F3F4F6]">
+    <section id="beneficios" class="py-24 lg:py-32 bg-[#F3F4F6]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-[#1E3A8A] mb-4">
@@ -85,7 +92,7 @@
 
             <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
                 <!-- Benefit 1: Fast -->
-                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <div class="w-14 h-14 bg-[#10B981]/10 rounded-xl flex items-center justify-center mb-6">
                         <img src="{{ asset('icons/fast.svg') }}" alt="Velocidad" class="w-8 h-8">
                     </div>
@@ -98,7 +105,7 @@
                 </div>
 
                 <!-- Benefit 2: Secure -->
-                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <div class="w-14 h-14 bg-[#10B981]/10 rounded-xl flex items-center justify-center mb-6">
                         <img src="{{ asset('icons/security.svg') }}" alt="Seguridad" class="w-8 h-8">
                     </div>
@@ -111,7 +118,7 @@
                 </div>
 
                 <!-- Benefit 3: Support -->
-                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <div class="w-14 h-14 bg-[#10B981]/10 rounded-xl flex items-center justify-center mb-6">
                         <img src="{{ asset('icons/support.svg') }}" alt="Soporte" class="w-8 h-8">
                     </div>
@@ -141,7 +148,7 @@
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach($products as $product)
-                <div class="bg-[#F3F4F6] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                <div class="bg-[#F3F4F6] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
                     <!-- Product Image -->
                     <div class="aspect-[4/3] bg-gray-200 overflow-hidden">
                         @if($product->image_url)
@@ -160,9 +167,9 @@
                         <p class="text-[#374151] text-sm mb-4 line-clamp-2">{{ $product->description }}</p>
                         <div class="flex items-center justify-between">
                             <span class="text-2xl font-bold text-[#10B981]">${{ number_format($product->price, 2) }}</span>
-                            <a href="#contacto" class="inline-flex items-center gap-1 text-[#F97316] hover:text-[#EA580C] font-medium text-sm transition-colors">
-                                Mas info
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <a href="#contacto" class="inline-flex items-center gap-1 text-[#F97316] hover:text-[#EA580C] font-medium text-sm transition-colors group">
+                                Más info
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                                 </svg>
                             </a>
@@ -197,7 +204,7 @@
             </p>
             <a
                 href="mailto:{{ $config['contact_email'] }}"
-                class="inline-flex items-center gap-3 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-lg px-10 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1"
+                class="inline-flex items-center gap-3 bg-white text-[#1E3A8A] hover:bg-[#F97316] hover:text-white font-bold text-lg px-10 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1"
             >
                 {{ $config['cta_button'] }}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
@@ -209,23 +216,25 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#1E3A8A] py-12">
+    <footer class="bg-[#0F172A] py-16">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-white font-bold text-xl">
-                    {{ $config['brand_name'] }}
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex items-center gap-3">
+                    <img src="{{ $config['brand_logo'] ? Storage::url('sections/' . $config['brand_logo']) : asset('logo.jpg') }}" alt="{{ $config['brand_name'] }}" class="h-8 object-contain brightness-0 invert opacity-90">
                 </div>
-                <div class="flex items-center gap-6 text-white/70 text-sm">
-                    <a href="#" class="hover:text-white transition-colors">Privacidad</a>
-                    <a href="#" class="hover:text-white transition-colors">Términos</a>
+                <div class="flex items-center gap-8 text-white/60 text-sm">
+                    <a href="#beneficios" class="hover:text-white transition-colors duration-200">Beneficios</a>
+                    <a href="#productos" class="hover:text-white transition-colors duration-200">Productos</a>
+                    <a href="#contacto" class="hover:text-white transition-colors duration-200">Contacto</a>
+                    <span class="w-px h-4 bg-white/20"></span>
                     @auth
-                        <a href="{{ route('admin.edit') }}" class="hover:text-white transition-colors">Administrador</a>
+                        <a href="{{ route('admin.edit') }}" class="hover:text-white transition-colors duration-200">Admin</a>
                     @else
-                        <a href="{{ route('login') }}" class="hover:text-white transition-colors">Acceder</a>
+                        <a href="{{ route('login') }}" class="hover:text-white transition-colors duration-200">Acceder</a>
                     @endauth
                 </div>
-                <p class="text-white/50 text-sm">
-                    © {{ date('Y') }} {{ $config['brand_name'] }}. Todos los derechos reservados.
+                <p class="text-white/40 text-sm">
+                    © {{ date('Y') }} {{ $config['brand_name'] }}
                 </p>
             </div>
         </div>
