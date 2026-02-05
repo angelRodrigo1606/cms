@@ -36,7 +36,7 @@
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6 py-8">
+    <main class="max-w-5xl mx-auto px-6 py-8 pb-24">
         <!-- Status Messages -->
         @if(session('status'))
             <div class="mb-6 bg-[#10B981]/10 border border-[#10B981]/20 rounded-xl p-4 flex items-center gap-3">
@@ -67,7 +67,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('admin.update') }}" class="space-y-6">
+        <form id="config-form" method="POST" action="{{ route('admin.update') }}" class="space-y-6">
             @csrf
 
             <!-- Brand Section -->
@@ -235,24 +235,32 @@
                 </div>
             </div>
 
-            <!-- Submit Button -->
-            <div class="flex items-center justify-end gap-4 pt-4">
-                <a href="{{ route('home') }}" class="px-6 py-3 text-[#374151] hover:text-[#1E3A8A] font-medium transition-colors">
+        </form>
+    </main>
+
+    <!-- Sticky Save Button -->
+    <div class="sticky bottom-0 bg-white/80 backdrop-blur-lg border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <p class="text-sm text-[#374151]/60 hidden sm:block">
+                Los cambios se aplicarán inmediatamente en el sitio
+            </p>
+            <div class="flex items-center gap-4 ml-auto">
+                <a href="{{ route('home') }}" class="px-5 py-2.5 text-[#374151] hover:text-[#1E3A8A] font-medium transition-colors text-sm">
                     Cancelar
                 </a>
-                <button type="submit"
-                    class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-8 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <button type="submit" form="config-form"
+                    class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
                     Guardar cambios
                 </button>
             </div>
-        </form>
-    </main>
+        </div>
+    </div>
 
     <!-- Footer -->
-    <footer class="mt-12 py-6 border-t border-gray-200">
+    <footer class="py-6 border-t border-gray-200 bg-[#F3F4F6]">
         <div class="max-w-5xl mx-auto px-6 text-center text-sm text-[#374151]/60">
             Panel de administración de {{ $config['brand_name'] }}
         </div>
