@@ -1,3 +1,4 @@
+@use('Illuminate\Support\Facades\Storage')
 <!doctype html>
 <html lang="es">
 <head>
@@ -91,7 +92,7 @@
             </div>
         @endif
 
-        <form id="config-form" method="POST" action="{{ route('admin.update') }}" class="space-y-6">
+        <form id="config-form" method="POST" action="{{ route('admin.update') }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
             <!-- Brand Section -->
@@ -143,6 +144,25 @@
                         <label for="hero_cta" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_cta']['label'] }}</label>
                         <input type="text" id="hero_cta" name="hero_cta" value="{{ old('hero_cta', $config['hero_cta']) }}" maxlength="50"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#F97316]/20 focus:border-[#F97316] transition-all outline-none">
+                    </div>
+                    <!-- Hero Image -->
+                    <div class="field-group pt-4 border-t border-gray-100">
+                        <label for="hero_image" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['hero_image']['label'] }}</label>
+                        <div class="flex items-start gap-4">
+                            <div class="w-32 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                                @if($config['hero_image'])
+                                    <img src="{{ Storage::url('sections/' . $config['hero_image']) }}" alt="Hero actual" class="w-full h-full object-cover" id="hero_image_preview">
+                                @else
+                                    <img src="{{ asset('hero.jpg') }}" alt="Hero por defecto" class="w-full h-full object-cover" id="hero_image_preview">
+                                @endif
+                            </div>
+                            <div class="flex-1">
+                                <input type="file" id="hero_image" name="hero_image" accept="image/jpeg,image/png,image/webp"
+                                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#F97316]/5 file:text-[#F97316] hover:file:bg-[#F97316]/10 file:cursor-pointer"
+                                    onchange="previewImage(this, 'hero_image_preview')">
+                                <p class="text-xs text-gray-400 mt-2">JPEG, PNG o WebP. Maximo 5MB. Recomendado: 1920x1080px</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -301,6 +321,25 @@
                         <input type="text" id="cta_button" name="cta_button" value="{{ old('cta_button', $config['cta_button']) }}" maxlength="50"
                             class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition-all outline-none">
                     </div>
+                    <!-- CTA Image -->
+                    <div class="field-group pt-4 border-t border-gray-100">
+                        <label for="cta_image" class="block text-sm font-medium text-[#374151] mb-2">{{ $fields['cta_image']['label'] }}</label>
+                        <div class="flex items-start gap-4">
+                            <div class="w-32 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                                @if($config['cta_image'])
+                                    <img src="{{ Storage::url('sections/' . $config['cta_image']) }}" alt="CTA actual" class="w-full h-full object-cover" id="cta_image_preview">
+                                @else
+                                    <img src="{{ asset('img/cta-bg.webp') }}" alt="CTA por defecto" class="w-full h-full object-cover" id="cta_image_preview">
+                                @endif
+                            </div>
+                            <div class="flex-1">
+                                <input type="file" id="cta_image" name="cta_image" accept="image/jpeg,image/png,image/webp"
+                                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#1E3A8A]/5 file:text-[#1E3A8A] hover:file:bg-[#1E3A8A]/10 file:cursor-pointer"
+                                    onchange="previewImage(this, 'cta_image_preview')">
+                                <p class="text-xs text-gray-400 mt-2">JPEG, PNG o WebP. Maximo 5MB. Recomendado: 1920x1080px</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -336,6 +375,17 @@
     </footer>
 
     <script>
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             if (window.Validator) {
                 // Configuración de validación para todos los campos

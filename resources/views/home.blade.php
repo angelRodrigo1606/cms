@@ -1,3 +1,4 @@
+@use('Illuminate\Support\Facades\Storage')
 <!doctype html>
 <html lang="es">
 <head>
@@ -36,7 +37,7 @@
         <!-- Background Image -->
         <div class="absolute inset-0">
             <img
-                src="{{ asset('hero.jpg') }}"
+                src="{{ $config['hero_image'] ? Storage::url('sections/' . $config['hero_image']) : asset('hero.jpg') }}"
                 alt="Hero background"
                 class="w-full h-full object-cover"
             >
@@ -179,7 +180,7 @@
         <!-- Background Image -->
         <div class="absolute inset-0">
             <img
-                src="{{ asset('img/cta-bg.webp') }}"
+                src="{{ $config['cta_image'] ? Storage::url('sections/' . $config['cta_image']) : asset('img/cta-bg.webp') }}"
                 alt="CTA background"
                 class="w-full h-full object-cover"
             >

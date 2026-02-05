@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Config;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
@@ -17,6 +18,7 @@ class AdminController extends Controller
         'hero_title' => ['label' => 'Hero - Título principal', 'type' => 'text', 'default' => 'Impulsamos tu negocio hacia el futuro'],
         'hero_subtitle' => ['label' => 'Hero - Subtítulo', 'type' => 'text', 'default' => 'Soluciones de gestión empresarial rápidas, seguras y escalables.'],
         'hero_cta' => ['label' => 'Hero - Texto del botón', 'type' => 'text', 'default' => 'Solicita una demo'],
+        'hero_image' => ['label' => 'Hero - Imagen de fondo', 'type' => 'image', 'default' => ''],
 
         // Benefits section
         'benefits_title' => ['label' => 'Beneficios - Título', 'type' => 'text', 'default' => '¿Por qué elegirnos?'],
@@ -42,6 +44,7 @@ class AdminController extends Controller
         'cta_title' => ['label' => 'CTA - Título', 'type' => 'text', 'default' => 'Empieza hoy mismo a transformar tu negocio'],
         'cta_subtitle' => ['label' => 'CTA - Subtítulo', 'type' => 'textarea', 'default' => 'Únete a cientos de empresas que ya confían en nosotros para gestionar sus operaciones de forma eficiente.'],
         'cta_button' => ['label' => 'CTA - Texto del botón', 'type' => 'text', 'default' => 'Contáctanos'],
+        'cta_image' => ['label' => 'CTA - Imagen de fondo', 'type' => 'image', 'default' => ''],
     ];
 
     public function showHome()
@@ -64,16 +67,37 @@ class AdminController extends Controller
     {
         $rules = [];
         foreach ($this->fields as $key => $field) {
-            $rules[$key] = 'required|string|max:1000';
+            if ($field['type'] === 'image') {
+                $rules[$key] = 'nullable|image|mimes:jpeg,png,webp|max:5120';
+            } else {
+                $rules[$key] = 'required|string|max:1000';
+            }
         }
 
         $request->validate($rules);
 
         foreach ($this->fields as $key => $field) {
-            Config::updateOrCreate(
-                ['key' => $key],
-                ['value' => $request->input($key)]
-            );
+            if ($field['type'] === 'image') {
+                if ($request->hasFile($key)) {
+                    // Delete old image if exists
+                    $oldImage = Config::get($key);
+                    if ($oldImage) {
+                        Storage::disk('public')->delete('sections/'.$oldImage);
+                    }
+                    // Store new image
+                    $filename = $request->file($key)->hashName();
+                    $request->file($key)->storeAs('sections', $filename, 'public');
+                    Config::updateOrCreate(
+                        ['key' => $key],
+                        ['value' => $filename]
+                    );
+                }
+            } else {
+                Config::updateOrCreate(
+                    ['key' => $key],
+                    ['value' => $request->input($key)]
+                );
+            }
         }
 
         return redirect()->route('admin.edit')->with('status', 'Configuración guardada correctamente.');
